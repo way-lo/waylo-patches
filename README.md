@@ -125,6 +125,10 @@ from this source. Developed against Google News `5.163.0.947799485`.
   cannot resolve MicroG's `auth.accounts` provider, sees no accounts, and sign-in ends in
   **"This account already exists on your device"**
   ([patched-up issue #34](https://github.com/docbt/patched-up/issues/34)).
+- **Notifications fix.** GmsCore support also rewrites the manifest's cloud-messaging entries
+  (`com.google.android.c2dm.*` permissions and actions) to MicroG's `app.revanced.android.c2dm.*`, as Morphe's
+  own GmsCore patch does. Without it Android drops every push from MicroG, so the app shows no notifications
+  ([#5](https://github.com/way-lo/waylo-patches/issues/5)).
 - "Change package name" is opt-in for apps that do not depend on it.
 
 ### Version notes

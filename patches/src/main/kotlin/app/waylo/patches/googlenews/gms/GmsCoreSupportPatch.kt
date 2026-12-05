@@ -79,6 +79,27 @@ private val gmsCoreSupportResourcePatch = resourcePatch {
                 gmsPackage.setAttribute("android:name", microGPackage)
                 queriesNode.appendChild(gmsPackage)
             }
+
+            // Push notifications: point the manifest's cloud-messaging entries at MicroG RE.
+            // The bytecode transform already rewrites com.google.android.c2dm.* in the code, but the
+            // manifest kept Google's names: the app asked for com.google.android.c2dm.permission.RECEIVE,
+            // and FirebaseInstanceIdReceiver required com.google.android.c2dm.permission.SEND and listened
+            // for com.google.android.c2dm.intent.RECEIVE. MicroG RE holds and sends the app.revanced.*
+            // versions, so Android dropped every push and Google News showed no notifications.
+            // Same rewrite as Morphe's own GmsCore support patch. (waylo fix, see way-lo/waylo-patches#5)
+            val allElements = doc.getElementsByTagName("*")
+            for (index in 0 until allElements.length) {
+                val element = allElements.item(index) as? Element ?: continue
+                val attributes = element.attributes
+                for (attrIndex in 0 until attributes.length) {
+                    val attribute = attributes.item(attrIndex)
+                    val value = attribute.nodeValue ?: continue
+                    if ("com.google.android.c2dm" in value) {
+                        attribute.nodeValue =
+                            value.replace("com.google.android.c2dm", "$GMS_CORE_VENDOR.android.c2dm")
+                    }
+                }
+            }
         }
     }
 }
