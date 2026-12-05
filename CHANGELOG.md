@@ -1,3 +1,9 @@
+## [1.4.0-dev.2](https://github.com/way-lo/waylo-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **googlenews:** route push notifications through MicroG ([32efded](https://github.com/way-lo/waylo-patches/commit/32efdedbda1f541634bbccbbe507946aa842c402)), closes [#5](https://github.com/way-lo/waylo-patches/issues/5)
+
 ## [1.4.0-dev.1](https://github.com/way-lo/waylo-patches/compare/v1.3.4...v1.4.0-dev.1) (2026-11-29)
 
 ### ✨ New Features
