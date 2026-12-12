@@ -64,6 +64,10 @@ Or patch locally with a built `.mpp` file, see [Building locally](#-building-loc
 
 <!-- PATCHES_END -->
 
+<a id="swipe-to-remove-from-playlist"></a>
+<a id="swipe-to-add-remove-on-recent-episodes"></a>
+<a id="swipe-to-add-remove-on-new-episodes"></a>
+
 ## Podcast Addict: swipe patches
 
 Three patches, each can be turned on or off on its own:
@@ -111,6 +115,23 @@ calls the same remove method the menu uses directly.
 The patches find the code through names that are not obfuscated: the list class names, framework
 method names, and log strings such as `"PlayListFragment"` and `"Episode Grid Size default value was NOT
 set!! - "`. If a later version stops patching, the error names the lookup that failed.
+
+<a id="new-episodes-notification-opens-recent-episodes"></a>
+
+## Podcast Addict: New episodes notification opens recent episodes
+
+When an update finds new episodes, Podcast Addict shows a notification that opens the New episodes
+list. Reviewing an episode removes it from that list, so it is a poor place to land. With this patch,
+tapping the notification opens the **Recent episodes** list instead, where episodes stay.
+
+- Only that notification changes. The New episodes screen itself, and opening it from the app's menu
+  or a widget, work as before.
+- The patch retargets the notification's tap intent to the filtered episode list with the Recent
+  filter ([RecentNotification](extensions/extension/src/main/java/app/waylo/extension/podcastaddict/RecentNotification.java)).
+  The filter is found by its name, `LATEST_EPISODES`, at runtime, so it does not depend on obfuscated
+  names.
+- Checked with the Morphe CLI on `2026.7`, `2026.14`, `2026.14.1`, `2026.16` and `2026.17.1`, and on
+  device on `2026.16` and `2026.17.1`.
 
 ## Google News
 
