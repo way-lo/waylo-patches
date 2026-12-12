@@ -84,10 +84,14 @@ Three patches, each can be turned on or off on its own:
 - **On the Playlist screen, swiping between the tabs no longer works on top of the rows.** Tapping the
   tab titles still works.
 - Other filtered episode lists (Downloaded, Favorites, …) are not affected.
+- Podcast Addict `2026.17` added its own swipe actions (Settings → Display → Gestures, off by default).
+  These patches have only been tested with those swipe actions turned off. They have not been tested
+  with them on, and both would handle the same swipes, so leave the app's swipe actions off while the
+  patches are applied.
 
 ### Versions
 
-Tested on Podcast Addict `2026.7`, `2026.14`, `2026.14.1` and `2026.15`. Other versions are marked
+Tested on Podcast Addict `2026.7`, `2026.14`, `2026.14.1`, `2026.15`, `2026.16` and `2026.17.1`. Other versions are marked
 experimental. A premium-unlocked modded APK works as long as its code structure is the stock one.
 
 Podcast Addict changed how its lists are built in `2026.14.1`, so the patches have two code paths and
