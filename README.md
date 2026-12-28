@@ -115,9 +115,20 @@ from this source. Developed against Google News `5.163.0.947799485`.
 
 | Patch | What it does |
 |-------|--------------|
-| **GmsCore support** | Signs in through [MicroG RE](https://github.com/MorpheApp/MicroG-RE) instead of Google Play Services. Rewrites the app's `com.google.*` GMS actions, permissions and authorities to `app.revanced.*`, adds the MicroG spoofing metadata, and bypasses the Play Services availability checks. |
+| **GmsCore support** | Signs in through [MicroG RE](https://github.com/MorpheApp/MicroG-RE) instead of Google Play Services. Rewrites the app's `com.google.*` GMS actions, permissions and authorities to `app.revanced.*` (or `app.morphe.*`, see *MicroG build* below), adds the MicroG spoofing metadata, and bypasses the Play Services availability checks. |
 | **Enable CustomTabs** | Opens articles in your default browser through CustomTabs instead of the in-app WebView. |
 | **Change package name** | Pulled in by both patches above so the app installs next to the stock one (adds `.morphe` by default). Off by default for every other app. |
+
+### MicroG build
+
+MicroG RE 8.0 was renamed **Morphe MicroG** and its package changed from `app.revanced.android.gms` to
+`app.morphe.android.gms`. GmsCore support has a **MicroG build** option for this:
+
+- **MicroG RE 7 and older** (`app.revanced.android.gms`) is the default, so existing setups keep working.
+- **Morphe MicroG 8 and newer** (`app.morphe.android.gms`): pick this before patching if you installed MicroG 8.
+
+Android treats the two as different apps, so an app patched for one cannot use the other. After switching MicroG
+you have to patch Google News again. The Morphe MicroG option has not been tested on a device yet.
 
 ### Changes from patched-up
 
