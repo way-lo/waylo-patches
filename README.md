@@ -13,7 +13,7 @@ Or patch locally with a built `.mpp` file, see [Building locally](#-building-loc
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.4.0-dev.2](https://github.com/way-lo/waylo-patches/releases/tag/v1.4.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
+> **[v1.4.1](https://github.com/way-lo/waylo-patches/releases/tag/v1.4.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
 <details open>
 <summary>📦 Google News&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -40,8 +40,8 @@ Or patch locally with a built `.mpp` file, see [Building locally](#-building-loc
 
 **🎯 Supported versions:**
 
-| 2026.16 | 2026.15 | 2026.14.1 | 2026.14 | 2026.7 |
-| :---: | :---: | :---: | :---: | :---: |
+| 2026.18.1 | 2026.17.1 | 2026.16 | 2026.15 | 2026.14.1 | 2026.14 | 2026.7 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -64,9 +64,15 @@ Or patch locally with a built `.mpp` file, see [Building locally](#-building-loc
 
 <!-- PATCHES_END -->
 
+<a id="swipe-to-remove-from-playlist"></a>
+<a id="swipe-to-add-remove-on-recent-episodes"></a>
+<a id="swipe-to-add-remove-on-new-episodes"></a>
+
 ## Podcast Addict: swipe patches
 
-Three patches, each can be turned on or off on its own:
+Podcast Addict has four patches: the three swipe patches below, and the
+[notification patch](#new-episodes-notification-opens-recent-episodes). Each can be turned on or off
+on its own.
 
 | Patch | Screen | Swipe a row left or right to… |
 |-------|--------|-------------------------------|
@@ -84,10 +90,13 @@ Three patches, each can be turned on or off on its own:
 - **On the Playlist screen, swiping between the tabs no longer works on top of the rows.** Tapping the
   tab titles still works.
 - Other filtered episode lists (Downloaded, Favorites, …) are not affected.
+- Podcast Addict added its own swipe actions in `2026.17` (Settings → Display → Gestures, off by default).
+  These patches have not been tested with those actions turned on. Leave them off while using the swipe
+  patches.
 
 ### Versions
 
-Tested on Podcast Addict `2026.7`, `2026.14`, `2026.14.1` and `2026.15`. Other versions are marked
+Tested on Podcast Addict `2026.7`, `2026.14`, `2026.14.1`, `2026.15`, `2026.16`, `2026.17.1` and `2026.18.1`. Other versions are marked
 experimental. A premium-unlocked modded APK works as long as its code structure is the stock one.
 
 Podcast Addict changed how its lists are built in `2026.14.1`, so the patches have two code paths and
@@ -108,6 +117,23 @@ The patches find the code through names that are not obfuscated: the list class 
 method names, and log strings such as `"PlayListFragment"` and `"Episode Grid Size default value was NOT
 set!! - "`. If a later version stops patching, the error names the lookup that failed.
 
+<a id="new-episodes-notification-opens-recent-episodes"></a>
+
+## Podcast Addict: New episodes notification opens recent episodes
+
+When an update finds new episodes, Podcast Addict shows a notification that opens the New episodes
+list. Reviewing an episode removes it from that list, so it is a poor place to land. With this patch,
+tapping the notification opens the **Recent episodes** list instead, where episodes stay.
+
+- Only that notification changes. The New episodes screen itself, and opening it from the app's menu
+  or a widget, work as before.
+- The patch retargets the notification's tap intent to the filtered episode list with the Recent
+  filter ([RecentNotification](extensions/extension/src/main/java/app/waylo/extension/podcastaddict/RecentNotification.java)).
+  The filter is found by its name, `LATEST_EPISODES`, at runtime, so it does not depend on obfuscated
+  names.
+- Checked with the Morphe CLI on `2026.7`, `2026.14`, `2026.14.1`, `2026.16` and `2026.17.1`, and on
+  device on `2026.16`, `2026.17.1` and `2026.18.1`.
+
 ## Google News
 
 Ported from [docbt/patched-up](https://github.com/docbt/patched-up) so Google News can be patched in one pass
@@ -117,7 +143,7 @@ from this source. Developed against Google News `5.163.0.947799485`.
 |-------|--------------|
 | **GmsCore support** | Signs in through [MicroG RE](https://github.com/MorpheApp/MicroG-RE) instead of Google Play Services. Rewrites the app's `com.google.*` GMS actions, permissions and authorities to `app.revanced.*` (or `app.morphe.*`, see *MicroG build* below), adds the MicroG spoofing metadata, and bypasses the Play Services availability checks. |
 | **Enable CustomTabs** | Opens articles in your default browser through CustomTabs instead of the in-app WebView. |
-| **Change package name** | Pulled in by both patches above so the app installs next to the stock one (adds `.morphe` by default). Off by default for every other app. |
+| **Change package name** | Pulled in by both patches above so the app installs next to the stock one (adds `.morphe` by default). Also renames the permissions and content providers the app declares under its package name. Off by default for every other app. |
 
 ### MicroG build
 
@@ -141,6 +167,10 @@ you have to patch Google News again. The Morphe MicroG option has not been teste
   (`com.google.android.c2dm.*` permissions and actions) to MicroG's `app.revanced.android.c2dm.*`, as Morphe's
   own GmsCore patch does. Without it Android drops every push from MicroG, so the app shows no notifications
   ([#5](https://github.com/way-lo/waylo-patches/issues/5)).
+- **Installs next to the official app.** "Change package name" also renames the permissions and content
+  provider authorities the app declares under its own package name, plus the `content_authority` string the
+  app reads. Without that, the renamed app could not be installed while the official Google News is
+  installed (`INSTALL_FAILED_DUPLICATE_PERMISSION`, [#4](https://github.com/way-lo/waylo-patches/issues/4)).
 - "Change package name" is opt-in for apps that do not depend on it.
 
 ### Version notes
@@ -167,15 +197,21 @@ which requires a token even for public packages).
 
 ### Building on GitHub (no local setup)
 
-The **Build .mpp** workflow (Actions tab, "Run workflow") builds the bundle and attaches it to the run as an
-artifact, from any branch. The **Release** workflow is Morphe's template release pipeline: pushes to `dev`
-and `main` with `feat:` / `fix:` commits create (pre-)releases, which is also what Morphe Manager sources use.
+The **Build .mpp** workflow builds the bundle and attaches it to the run as an artifact. It runs on every push
+to a `test/...` branch, and from any branch with "Run workflow" on the Actions tab.
+
+The **Release** workflow is Morphe's template release pipeline: pushes to `dev` and `main` with `feat:` /
+`fix:` commits create pre-releases and releases. Morphe Manager uses the releases from `main`.
 
 ## 🧑‍💻 Development notes
 
-- Follow the template's flow: work on `dev`, use `feat:` / `fix:` / `chore:` commit messages, merge `dev`
-  into `main` (no squash) for a stable release. Do not hand-edit `patches-list.json`, `patches-bundle.json`
-  or `CHANGELOG.md`, the release workflow updates them.
+- Work on a `test/...` branch (the Build .mpp workflow checks that it compiles), then open a pull request into
+  `main`. Merging releases automatically, with the version taken from the commit messages: `fix:` bumps the
+  last number, `feat:` the middle one, and `docs:` / `chore:` / `build:` release nothing.
+- To test a bundle before it reaches `main`, push the branch to `dev`: that publishes a pre-release
+  (`x.y.z-dev.n`) whose `.mpp` can be downloaded from the Releases page.
+- Do not hand-edit `patches-list.json`, `patches-bundle.json` or `CHANGELOG.md`, the release workflow updates
+  them. The patches list at the top of this README is generated too, on each release.
 - To add a patch for another app, add a package under `patches/src/main/kotlin/app/waylo/patches/<app>/`
   with a `Fingerprints.kt` and a patch file, plus any extension code under
   `extensions/extension/src/main/java/app/waylo/extension/<app>/`.
