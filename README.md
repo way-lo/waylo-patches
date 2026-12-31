@@ -154,7 +154,8 @@ MicroG RE 8.0 was renamed **Morphe MicroG** and its package changed from `app.re
 - **Morphe MicroG 8 and newer** (`app.morphe.android.gms`): pick this before patching if you installed MicroG 8.
 
 Android treats the two as different apps, so an app patched for one cannot use the other. After switching MicroG
-you have to patch Google News again. The Morphe MicroG option has not been tested on a device yet.
+you have to patch Google News again. The Morphe MicroG option has been confirmed by one user to work with an account already on the device.
+Adding a new account and notifications have not been confirmed with it.
 
 ### Changes from patched-up
 
@@ -163,9 +164,9 @@ you have to patch Google News again. The Morphe MicroG option has not been teste
   cannot resolve MicroG's `auth.accounts` provider, sees no accounts, and sign-in ends in
   **"This account already exists on your device"**
   ([patched-up issue #34](https://github.com/docbt/patched-up/issues/34)).
-- **Notifications fix.** GmsCore support also rewrites the manifest's cloud-messaging entries
-  (`com.google.android.c2dm.*` permissions and actions) to MicroG's `app.revanced.android.c2dm.*`, as Morphe's
-  own GmsCore patch does. Without it Android drops every push from MicroG, so the app shows no notifications
+- **Google News notifications (partial fix, unconfirmed):** corrects the app's manifest so it uses MicroG's
+  push-messaging names (`com.google.android.c2dm.*` permissions and actions become the MicroG build's
+  `android.c2dm.*`). This has not yet been confirmed to restore notifications
   ([#5](https://github.com/way-lo/waylo-patches/issues/5)).
 - **Installs next to the official app.** "Change package name" also renames the permissions and content
   provider authorities the app declares under its own package name, plus the `content_authority` string the
